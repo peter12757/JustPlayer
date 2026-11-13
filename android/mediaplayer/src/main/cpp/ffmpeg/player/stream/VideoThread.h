@@ -13,6 +13,7 @@ class VideoThread :XThread{
 
 public:
     FFContext *ctx;
+    VideoState *videoState;
 
     VideoThread(FFContext *pContext);
     virtual ~VideoThread();

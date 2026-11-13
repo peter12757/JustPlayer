@@ -7,11 +7,12 @@
 VideoThread::VideoThread(FFContext *pContext):
 XThread("VideoThread", 50, TIMER),
 ctx(pContext){
-
+    ctx->videoThread = this;
+    videoState = new VideoState();
 }
 
 VideoThread::~VideoThread() {
-
+    SafeDelete(videoState);
 }
 
 void VideoThread::onCreate() {

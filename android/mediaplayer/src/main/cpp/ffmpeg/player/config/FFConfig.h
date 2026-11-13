@@ -41,10 +41,28 @@ public:
     const char *subtitle_codec_name;
     const char *video_codec_name;
 
+    char* wanted_stream_spec[AVMEDIA_TYPE_NB] = {0};
+
     //ffmpeg option
     AVDictionary *sws_dict;
     AVDictionary *swr_opts;
     AVDictionary *format_opts, *codec_opts;
+
+
+    int is_realtime(AVFormatContext *s) {
+        if (!strcmp(s->iformat->name, "rtp")
+            || !strcmp(s->iformat->name, "rtsp")
+            || !strcmp(s->iformat->name, "sdp")
+                )
+            return 1;
+
+        if (s->pb && (!strncmp(s->url, "rtp:", 4)
+                      || !strncmp(s->url, "udp:", 4)
+        )
+                )
+            return 1;
+        return 0;
+    }
 
 
 };

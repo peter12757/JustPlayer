@@ -12,9 +12,21 @@
 #include "config/FFConfig.h"
 
 
+class ISourceReaderEvent {
+
+public:
+    enum EventType{
+        CREATED,STOPPED
+    };
+    virtual ~ISourceReaderEvent()=default;
+    virtual void onEvent(EventType type)=0;
+};
+
+
 class SourceReader :XThread {
 public:
-    SourceReader(FFContext *ctx);
+    SourceReader(FFContext *ctx,ISourceReaderEvent *ievent = nullptr);
+
     virtual ~SourceReader();
 
 
@@ -36,16 +48,23 @@ public:
 
 
     FFContext *ctx;
-    array<int,AVMEDIA_TYPE_NB> st_index = {};
-    int err,i,ret;
+
+    int err{},i{},ret{};
     AVPacket *pkt = nullptr;
-    int64_t streaam_start_time;
-    char metadata_descrition[96];
+    int64_t streaam_start_time{};
+    char metadata_descrition[96]{};
     int pkt_in_play_range = 0;
-    const AVDictionaryEntry *t;
+    const AVDictionaryEntry *t{};
 //    SDL_mutex *wait_mutex = SDL_CreateMutex();
     int scan_all_pmts_set = 0;
-    int64_t pkt_ts;
+    int64_t pkt_ts{};
+
+    FFConfig *ffConfig;
+
+    ISourceReaderEvent *eventObs;
+
+
+
 
 
 };

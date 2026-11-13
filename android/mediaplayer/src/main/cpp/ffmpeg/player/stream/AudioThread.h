@@ -13,6 +13,7 @@ class AudioThread :XThread{
 
 public:
     FFContext *ctx;
+    AudioState *audioState;
 
     AudioThread(FFContext *pContext);
     virtual ~AudioThread();

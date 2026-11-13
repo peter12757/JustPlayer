@@ -13,6 +13,10 @@
 #include "AudioState.h"
 #include "MediaMeta.h"
 #include "const/common.h"
+#include "stream/SourceReader.h"
+#include "stream/VideoThread.h"
+#include "stream/AudioThread.h"
+#include "stream/SubtitleThread.h"
 
 using namespace std;
 
@@ -24,9 +28,15 @@ public:
 
 
     string mURI;
-    VideoState *videoState;
-    AudioState *audioState;
+
+
     MediaMeta *meta;
+
+    SourceReader *sourceReader;
+    VideoThread *videoThread;
+    AudioThread *audioThread;
+    SubtitleThread *subtitleThread;
+    array<int,AVMEDIA_TYPE_NB> st_index = {};
 
 
     FFContext(string uri);

@@ -15,13 +15,12 @@
 
 using namespace std;
 
-class FFPlayer {
+
+class FFPlayer : ISourceReaderEvent{
 protected:
     FFContext *ctx;
-    SourceReader *sourceReader;
-    VideoThread *videoThread;
-    AudioThread *audioThread;
-    SubtitleThread *subtitleThread;
+
+    void onEvent(ISourceReaderEvent::EventType type) override;
 
 
 public:

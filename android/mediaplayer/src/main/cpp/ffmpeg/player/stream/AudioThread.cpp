@@ -7,7 +7,7 @@
 AudioThread::AudioThread(FFContext *pContext):
 XThread("AudioThread", 50, TIMER),
 ctx(pContext){
-
+    audioState = new AudioState();
 }
 
 AudioThread::~AudioThread() {
