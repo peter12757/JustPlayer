@@ -19,4 +19,8 @@ FFContext::~FFContext() {
     SafeDelete(meta);
 }
 
+FFContext::notifyEventUpdate() {
+
+}
+
 

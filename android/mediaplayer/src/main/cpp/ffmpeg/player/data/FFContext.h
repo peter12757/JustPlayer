@@ -20,6 +20,10 @@
 
 using namespace std;
 
+enum FFEventType {
+    FFSOURCEREADY,FFAUDIOREADY,FFVIDEOREADY,FFSUBTITLEREADY,
+};
+
 class FFContext {
 
 
