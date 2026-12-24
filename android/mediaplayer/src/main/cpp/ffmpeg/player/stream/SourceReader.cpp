@@ -103,8 +103,7 @@ void SourceReader::onCreate() {
                                  ctx->st_index[AVMEDIA_TYPE_AUDIO] :
                                  ctx->st_index[AVMEDIA_TYPE_VIDEO]),
                                 NULL, 0);
-    ctx.
-
+    ctx->notifyEventUpdate(FFSOURCEREADY);
 
     LOGD("%s", logOs.str().c_str());
 }

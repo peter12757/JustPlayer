@@ -14,7 +14,7 @@ class FFConfig {
 private:
     FFConfig()
             : dump_format(true), genpts(true), seek_by_bytes(-1), loop(1), autoexit(1),
-              audio_codec_name(""), video_codec_name(""), subtitle_codec_name("") {
+              forced_audio_codec_name(nullptr), video_codec_name(""), subtitle_codec_name("") {
 
     };
 
@@ -30,6 +30,14 @@ public:
         return static_cast<FFConfig *>(s_instance);
     };
 
+    //all
+    int fast = 0;
+
+
+    //audio
+    int stream_lowres = 0;
+    const char *forced_audio_codec_name;    //force
+
     bool dump_format;
     bool genpts;    //generate pts
     int seek_by_bytes; //seek by bytes 0=off 1=on -1=auto
@@ -37,7 +45,7 @@ public:
     int autoexit;   //"exit at the end", ""
 
     //force
-    const char *audio_codec_name;
+
     const char *subtitle_codec_name;
     const char *video_codec_name;
 

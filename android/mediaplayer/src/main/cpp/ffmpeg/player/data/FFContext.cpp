@@ -19,7 +19,7 @@ FFContext::~FFContext() {
     SafeDelete(meta);
 }
 
-FFContext::notifyEventUpdate() {
+void FFContext::notifyEventUpdate(FFEventType msgType) {
 
 }
 

@@ -10,7 +10,6 @@
 #include <string>
 #include "config/FFdef.h"
 #include "VideoState.h"
-#include "AudioState.h"
 #include "MediaMeta.h"
 #include "const/common.h"
 #include "stream/SourceReader.h"
@@ -21,7 +20,7 @@
 using namespace std;
 
 enum FFEventType {
-    FFSOURCEREADY,FFAUDIOREADY,FFVIDEOREADY,FFSUBTITLEREADY,
+    FFSOURCEREADY,FFAUDIOREADY,FFVIDEOREADY,FFSUBTITLEREADY,FFERROR,
 };
 
 class FFContext {
@@ -45,6 +44,7 @@ public:
 
     FFContext(string uri);
     virtual ~FFContext();
+
 
 
     /* options specified by the user */
@@ -198,6 +198,7 @@ public:
 
 //    SDL_cond *continue_read_thread;
 
+    void notifyEventUpdate(FFEventType msgType);
 };
 
 
